@@ -1,0 +1,339 @@
+﻿// Niri configuration file replicating BSPWM setup
+
+// Autostart applications
+spawn-at-startup "waybar"
+spawn-at-startup "swaybg" "-i" "/home/mengxi/.wallpaper/wallpaper.png"
+spawn-at-startup "mako"
+spawn-at-startup "fcitx5"
+spawn-at-startup "alacritty"
+spawn-at-startup "/opt/sync/syncthing" "--no-browser"
+spawn-at-startup "sh" "-c" "~/.config/shellFile/toggle_touchpad.sh"
+//spawn-at-startup "redshift" "-b" "1.0" "-l" "39.78:116.9" "-t" "5700:3600" "-g" "0.8" "-v"
+spawn-at-startup "light" "-N" "10"
+spawn-at-startup "xwayland-satellite"
+spawn-at-startup "sunshine"
+spawn-at-startup "gammastep" "-b" "1.0" "-l" "39.78:116.9" "-t" "5700:3600" "-g" "0.8" "-m" "wayland" "-v"
+spawn-at-startup "systemctl" "--user" "import-environment" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP"
+// spawn-at-startup "darkman" "run"
+spawn-at-startup "nm-applet"
+// Environment variables
+environment {
+// dddddd DISPLAY ":0"
+  GTK_IM_MODULE "fcitx"
+  QT_IM_MODULE "fcitx"
+  XMODIFIERS@im "fcitx"
+}
+
+// Cursor settings
+cursor {
+  xcursor-theme "breeze_cursors"
+  xcursor-size 39
+}
+
+//# 启用 XWayland（通常默认开启）
+//xwayland {
+//    enable true
+//}
+
+
+overview {
+  zoom 0.6
+  //backdrop-color "#262626"
+  //backdrop-color "#d8d9da"
+  backdrop-color "#c2aa8d"
+  workspace-shadow {
+    //off
+    softness 40
+    spread 10
+    offset x=0 y=10
+    color "#00000050"
+  }
+
+}
+
+clipboard {}
+hotkey-overlay {}
+
+// Input settings
+input {
+    mod-key-nested "Alt"
+    mod-key "alt"
+  keyboard {
+    xkb {
+      layout "us"
+    }
+  }
+  touchpad {
+        //off
+    natural-scroll
+  }
+}
+output "eDP-1" {
+    //off
+    mode "1920x1080@60"
+    scale 1.0
+    //transform "90"
+    variable-refresh-rate // on-demand=true
+}
+
+output "HDMI-A-2" {
+   off
+    mode "1920x1080@60"
+    scale 1
+    variable-refresh-rate // on-demand=true
+    // ...settings for HDMI-A-1...
+}
+
+// Global window rule for personalization
+window-rule {
+  draw-border-with-background false
+  variable-refresh-rate true
+  default-column-display "tabbed"
+  scroll-factor 0.75
+
+  focus-ring {
+    on
+    width 4
+    active-color "#7fc8ff"
+    inactive-color "#505050"
+    urgent-color "#9b0000"
+  }
+
+  shadow {
+    //off
+    softness 40
+    spread 5
+    offset x=0 y=5
+    draw-behind-window true
+    color "#00000064"
+  }
+
+  tab-indicator {
+    active-color "#cba6f7"
+    inactive-color "#cba6f7"
+    urgent-color "#cba6f7"
+  }
+
+  geometry-corner-radius 12
+  clip-to-geometry true
+  tiled-state true
+}
+// Then, for Alacritty, set open-maximized back to false.
+window-rule {
+    match app-id="Alacritty"
+    open-maximized false
+    open-focused true
+    match is-urgent=true
+    match is-floating=true    
+    //opacity 0.96
+    focus-ring {
+        active-color "#f38ba8"
+        inactive-color "#7d0d2d"
+    }
+
+    border {
+        inactive-color "#7d0d2d"
+    }
+
+    shadow {
+        color "#7d0d2d70"
+    }
+
+    tab-indicator {
+        active-color "#cba6f7"
+        inactive-color "#cba6f7"
+    }
+}
+
+
+animations {
+    // Slower and more elegant animations.
+    slowdown 1.2
+
+    // A softer, more graceful spring for workspace switching.
+    workspace-switch {
+        spring damping-ratio=0.8 stiffness=350 epsilon=0.001
+    }
+
+    // Synchronized animations with the same elegant feel.
+    horizontal-view-movement {
+        spring damping-ratio=0.8 stiffness=350 epsilon=0.001
+    }
+    window-movement {
+        spring damping-ratio=0.8 stiffness=350 epsilon=0.001
+    }
+    window-resize {
+        spring damping-ratio=0.8 stiffness=350 epsilon=0.001
+    }
+
+    // Longer durations for a more deliberate window open/close.
+    window-open {
+        duration-ms 350
+        curve "ease-out-cubic"
+    }
+    window-close {
+        duration-ms 300
+        curve "ease-out-cubic"
+    }
+
+    // A gentle bounce for notifications.
+    config-notification-open-close {
+        spring damping-ratio=0.7 stiffness=400 epsilon=0.001
+    }
+
+    // A smooth fade-in for the screenshot UI.
+    screenshot-ui-open {
+        duration-ms 250
+        curve "ease-out-quad"
+    }
+
+    // Overview zoom matches the elegant feel of other movements.
+    overview-open-close {
+        spring damping-ratio=0.8 stiffness=350 epsilon=0.001
+    }
+}
+
+gestures {
+  dnd-edge-view-scroll {
+    trigger-width 30
+    delay-ms 100
+    max-speed 1500
+  }
+
+  dnd-edge-workspace-switch {
+    trigger-height 50
+    delay-ms 100
+    max-speed 1500
+  }
+
+  hot-corners {}
+}
+
+layout {
+  gaps 20
+  //focus-ring{
+  //  width 4
+  //  active-color "#7fc8ff"
+  //  inactive-color "#505050"
+  //}
+  default-column-width { proportion 0.7; }
+  //center-focused-column "never"
+  preset-column-widths {
+    proportion 0.33333
+    proportion 0.5
+    proportion 0.66667
+  }
+}
+
+// Named workspaces
+workspace "I"
+workspace "II"
+workspace "III"
+//workspace "IV"
+
+// Additional simple window rules
+
+// Key bindings
+binds {
+  //=== 基础操作 ===//
+  Mod+Return { spawn "alacritty"; } // 终端
+  Mod+D { spawn "fuzzel"; } // 应用启动器
+  Mod+Q { close-window; } // 关闭窗口
+  Mod+Shift+Q { spawn "sh" "-c" "kill -9 $(xdotool getwindowfocus getwindowpid)"; } // 强制关闭窗口（需Wayland替代方案）
+  Mod+Alt+Q { quit; } // 退出niri
+  Shift+F1 {spawn "sh" "/home/mx/.config/niri/script/toggleTouchpad.sh";}
+  //Shift+F2 {spawn "sh" "/home/mx/.config/niri/script/use-mod-alt.sh";}
+  //Shift+F3 {spawn "sh" "/home/mx/.config/niri/script/use-mod-super.sh";}
+  Mod+KP_Insert {spawn "sh" "/home/mengxi/.config/niri/script/swaylock.sh";}
+//  F1 { spawn "flameshot" "gui"; } // 截图工具
+
+  //=== 窗口管理 ===//
+  Mod+T { toggle-column-tabbed-display; } // 切换平铺/标签页
+  Mod+S { toggle-window-floating; } // 切换浮动/平铺
+  Mod+F { toggle-windowed-fullscreen; } // 切换窗口全屏
+  Mod+Shift+F {  fullscreen-window; } // 切换窗口全屏
+  Mod+M { maximize-column; } // 最大化当前列
+  Mod+Shift+C { focus-window-up; } // 补充：向上聚焦窗口
+  Mod+C { focus-window-down; } // 补充：向下聚焦窗口
+
+  //=== 窗口移动与调整 ===//
+  // 聚焦方向
+  Mod+ctrl+Left { focus-column-left; }
+//  Mod+ctrl+Down { focus-window-down; }
+//  Mod+ctrl+Up { focus-window-up; }
+  Mod+ctrl+Right { focus-column-right; }
+  // 移动窗口
+  Mod+Shift+H { move-column-left; }
+  Mod+Shift+J { move-window-down; }
+  Mod+Shift+K { move-window-up; }
+  Mod+Shift+L { move-column-right; }
+  // 精细调整
+  Mod+Alt+H { set-column-width "-20"; } // 列宽减少
+  Mod+Alt+L { set-column-width "+20"; } // 列宽增加
+  Mod+Alt+K { set-window-height "-20"; } // 窗口高度减少
+  Mod+Alt+J { set-window-height "+20"; } // 窗口高度增加
+
+  //=== 工作区管理 ===//
+  Mod+Ctrl+Down { focus-workspace-down; } // 切换到下方工作区
+  Mod+ctrl+Up { focus-workspace-up; } // 切换到上方工作区
+ // Mod+1 { spawn "~/exec_and_signal.sh" "focus-workspace I"; }
+ // Mod+2 { spawn "~/exec_and_signal.sh" "focus-workspace II"; }
+ // Mod+3 { spawn "~/exec_and_signal.sh" "focus-workspace III"; }
+  //Mod+1 { focus-workspace "I"; }
+  //Mod+2 { focus-workspace "II"; }
+  //Mod+3 { spawn "~/exec_and_signal.sh" "focus-workspace III"; }
+  // 移动窗口到工作区
+  Mod+Shift+1 { move-column-to-workspace "I"; }
+  Mod+Shift+2 { move-column-to-workspace "II"; }
+  Mod+Shift+3 { move-column-to-workspace "III"; }
+  //Mod+Shift+4 { move-column-to-workspace "IV"; }
+
+  //=== 显示器与电源 ===//
+  Mod+Shift+P { power-off-monitors; } // 关闭显示器（移动鼠标恢复）
+  Mod+Shift+E { quit; } // 退出确认（原配置未启用）
+
+  //=== 媒体与亮度 ===//
+  XF86AudioRaiseVolume { spawn "amixer" "set" "Master" "5%+"; }
+  XF86AudioLowerVolume { spawn "amixer" "set" "Master" "5%-"; }
+  XF86AudioMute { spawn "amixer" "set" "Master" "toggle"; }
+  Mod+F6 { spawn "light" "-A" "10"; }
+  Mod+F5 { spawn "light" "-U" "10"; }
+
+  //=== 鼠标辅助工具 ===//
+  Mod+Alt+X { spawn "warpd" "--hint"; } // 鼠标跳转（hint模式）
+  Mod+Alt+C { spawn "warpd" "--normal"; }
+  Mod+Alt+G { spawn "warpd" "--grid"; }
+
+  //=== 新增实用功能 ===//
+  Mod+O { toggle-overview; } // 全局视图（Overview）
+  Mod+R { switch-preset-column-width; } // 切换预设列宽
+  Mod+Shift+R { switch-preset-window-height; } // 切换预设窗口高度
+  Mod+Tab { focus-workspace-previous; } // 切换上一个工作区
+  Print { screenshot; } // 截图当前窗口
+  Ctrl+Print { screenshot-screen; } // 截图整个屏幕
+}
+
+// Window rules let you adjust behavior for individual windows.
+// Find more information on the wiki:
+// https://github.com/YaLTeR/niri/wiki/Configuration:-Window-Rules
+
+// Work around WezTerm's initial configure bug
+// by setting an empty default-column-width.
+window-rule {
+    // This regular expression is intentionally made as specific as possible,
+    // since this is the default config, and we want no false positives.
+    // You can get away with just app-id="wezterm" if you want.
+    match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    default-column-width {}
+  open-focused true
+}
+
+// Open the Firefox picture-in-picture player as floating by default.
+window-rule {
+    // This app-id regular expression will work for both:
+    // - host Firefox (app-id is "firefox")
+    // - Flatpak Firefox (app-id is "org.mozilla.firefox")
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+    match is-floating=true
+}
